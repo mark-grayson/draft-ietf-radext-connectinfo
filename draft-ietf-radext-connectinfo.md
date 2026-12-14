@@ -418,26 +418,31 @@ GOC              =  NZDIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT) /
 PCT              =  DIGIT / (NZDIGIT DIGIT) / "100"
             ; Percentage (0 - 100)
 
-AGGR             =  ALGO SP ( WINDOW / (WEIGHT ["-" SAMPLE]) )
+AGGR             =  WINDOW-AGGR / EXP-AGGR
             ; How multiple measurements are combined into a single
             ; reported value
 
-ALGO             =  "MIN" / "MAX" / ("AVG" "-" VARIANT ) / "ACC"
-            ; The algorithm used for combining multiple samples:
-            ; MIN = minimum value over window
-            ; MAX = maximum value over window
-            ; AVG = average value over window or exponent
-            ; ACC = accumulated ratio over window, corresponding to
-            ; ( num[N] - num[1]) / ( denom[N] - denom[1] )
-            ; and where ACC only applies to loss and retry rates
+WINDOW-AGGR      =  WINDOW-ALGO SP WINDOW
+            ; How multiple time windowed measurements are combined
+            ; into a single reported value
 
-VARIANT          =  "LIN" / "EXP"
-            ; LIN = linear (arithmetic mean) average calculation
-            ; EXP = exponential weighted average calculation
+EXP-AGGR         = "AVG-EXP" SP WEIGHT ["-" SAMPLE]
+            ; How exponentially weighted average measurements are
+            ; combined into a single reported value
 
-WINDOW           =  (DIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) )
+WINDOW-ALGO      =  "MIN" / "MAX" / "AVG-LIN" / "ACC"
+             ; The algorithm used for combining multiple samples
+             ; over a time window:
+             ; MIN = minimum value over window
+             ; MAX = maximum value over window
+             ; AVG-LIN = linear (arithmetic mean) average over window
+             ; ACC = accumulated ratio over window, corresponding to
+             ; ( num[N] - num[1]) / ( denom[N] - denom[1] )
+             ; and where ACC only applies to loss and retry rates
+
+WINDOW           =  (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) )
                     TIMEUNIT
-            ; The time window over which the algorithm operates,
+            ; A non-zero time window over which the algorithm operates,
             ; measured in units of TIMEUNIT
 
 WEIGHT           =  NZDIGIT
@@ -564,14 +569,14 @@ the NAS SHOULD use multiple measurements when calculating the reported value:
 
 * the reported transmit and receive bit rates SHOULD represent the maximum
 values experienced since the last time the connect-info was signaled, i.e. the
-"ALGO" term SHOULD be set to "MAX".
+algorithm SHOULD be set to "MAX".
 
 * the received signal strength indicator (RSSI) SHOULD represent the average
 RSSI value, where the average value calculated MAY be either a linear average or
-an exponential weighted average, i.e. the "ALGO" term SHOULD be set to "AVG".
+an exponential weighted average, i.e. the algorithm SHOULD be set to "AVG".
 
 * frame loss rate and frame retry rate SHOULD represent the accumulated ratio,
-i.e. the "ALGO" term SHOULD be set to "ACC".
+i.e. the algorithm SHOULD be set to "ACC".
 
 ~~~~~~~~~~
 
