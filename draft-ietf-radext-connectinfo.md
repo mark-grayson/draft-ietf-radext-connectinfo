@@ -199,6 +199,17 @@ where viable alternatives are available, but this document does not
 introduce a new complex data type. It defines and extends the syntax
 already used in those implementations.
 
+Support for the syntax defined in this document is optional. A RADIUS client
+that does not implement it continues to send Connect-Info text as permitted by
+{{RFC2869}} or as defined by its existing vendor behavior, and a RADIUS server
+that does not implement it continues to treat the Connect-Info attribute as
+an opaque string. 
+
+The requirements in this document apply only to an implementation that
+generates Connect-Info text using this syntax, or that interprets the
+Connect-Info attribute according to it. Interoperability between an
+implementing and a non-implementing peer is expected to degrade gracefully, as
+described in {{ci-processing}}.
 
 Requirements Language          {#Requirements}
 -----------
@@ -466,8 +477,9 @@ and {{ci-example4}}.
 
 The Value field of a RADIUS attribute is limited to 253 octets. Because the
 ABNF in {{ci-abnf}} permits repeated and extension key-value attributes, not
-every string it accepts fits within that limit. Implementations generating
-the Connect-Info text therefore follow these rules:
+every string it accepts fits within that limit. An implementation that 
+generates Connect-Info text using the syntax in this document follows these 
+rules:
 
 * The generated text MUST NOT exceed 253 octets.
 
@@ -559,7 +571,45 @@ Connect-Info = "CONNECT TxBitRate:150.0(MAX 30S)
 ~~~~~~~~~~
 {: #ci-example4 title="Example encodings of Connect-Info attribute in RADIUS Accounting-Request message"}
 
+Processing of Connect-Info by the RADIUS Server {#ci-processing}
+===============================================
 
+A RADIUS server that interprets the Connect-Info attribute according to this
+document may receive text that does not conform to the ABNF in {{abnf}}.
+Causes include a defect in the sender, a defect in the receiver's own parser, an
+extension the receiver does not recognize, or a client that does not
+implement this syntax and sends other text. The Connect-Info
+attribute carries optional, informational metrics, and a failure to interpret
+it is not a reason to disrupt authentication, authorization or accounting.
+
+A RADIUS server receiving a Connect-Info attribute follows these rules:
+
+* The server SHOULD process each key-value attribute independently. A
+  key-value attribute that the server does not recognize, or that it cannot
+  parse, MUST be ignored, and processing continues with the remaining
+  key-value attributes.
+
+* If the attribute as a whole cannot be interpreted, for example because the
+  text does not begin with "CONNECT", the server MUST ignore the entire
+  attribute.
+
+* Ignored content MUST be treated as if it had not been received. The server
+  MAY retain the unparsed text as an opaque value for diagnostic logging. Any
+  such retention is subject to the privacy considerations in {{Privacy}}.
+
+* A failure to parse the attribute, or any part of it, MUST NOT in itself
+  cause the server to reject an Access-Request or to treat the request as an
+  authentication or authorization failure.
+
+* A failure to parse the attribute in an Accounting-Request MUST NOT prevent
+  the server from processing the accounting data in the request or from
+  acknowledging it.
+
+Because every metric defined in this document is optional, a RADIUS server
+SHOULD NOT make the presence of a particular metric a condition of access.
+How the server's policy treats a metric that is absent, or that was ignored
+under the rules above, is a matter of local policy and is outside the scope of
+this document.
 
 Security Considerations {#Security}
 ==================
