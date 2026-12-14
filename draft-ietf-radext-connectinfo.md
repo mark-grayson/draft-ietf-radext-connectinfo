@@ -401,10 +401,11 @@ CHANNUM          =  NZDIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT) /
 ; Definitions for connection orientated attributes
 ;---------------------------------------------------------------------
 
-SS               =  ["-"] (DIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT))
-            ; Value of received signal strength expressed in dBm
-            ; To accommodate different legacy implementations, both 41
-            ; and -41 represent -41 dBm
+SS               =  ["-"] (NZDIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT))
+            ; An integer number representing the value of received signal
+            ; strength expressed in dBm, with no leading zeros, in the
+            ; range -199 to -1. To accommodate different legacy
+            ; vendor implementations, both 41 and -41 represent -41 dBm.
 
 RATE             =  (DIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
                     (NZDIGIT DIGIT DIGIT DIGIT) /
