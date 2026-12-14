@@ -46,7 +46,7 @@ contributor:
 -
   ins: S. Gundavelli
   name: Sri Gundavelli
-  organization: Ameriband
+  organization: Nokia
   code: 95135
   country: US
   email: sri.ietf@gmail.com
@@ -64,12 +64,12 @@ contributor:
 -
   ins: M. Sym
   name: Michael Sym
-  organization: Single Digits
-  street: 4 Bedford Farms Drive, Suite 210
-  city: Bedford
-  code: 03110
+  organization: Allbridge
+  street: 2710 Wycliff Rd #200
+  city: Raleigh
+  code: 27607
   country: US
-  email: msym@singledigits.com
+  email: msym@allbridge.com 
 
 -
   ins: B. Bullock
