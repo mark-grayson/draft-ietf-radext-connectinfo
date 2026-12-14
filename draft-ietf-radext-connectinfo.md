@@ -419,7 +419,8 @@ RSSI-VALUE       =  ["-"] (NZDIGIT / (NZDIGIT DIGIT) /
 RATE             =  (DIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
                     (NZDIGIT DIGIT DIGIT DIGIT) /
                     (NZDIGIT DIGIT DIGIT DIGIT  DIGIT)) ["." DIGIT]
-            ; A transmit or receive rate in Mbps
+            ; A transmit or receive rate in Mbps, in the range 0.0 to
+            ; 99999.99 Mbps 
 
 GOC              =  NZDIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT) /
                     ("2" U4DIGIT DIGIT) / ("25" U5DIGIT )
@@ -452,8 +453,8 @@ WINDOW-ALGO      =  "MIN" / "MAX" / "AVG-LIN" / "ACC"
 
 WINDOW           =  (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) )
                     TIMEUNIT
-            ; A non-zero time window over which the algorithm operates,
-            ; measured in units of TIMEUNIT
+            ; A time window over which the algorithm operates, in the
+            ; range 1 to 999, measured in units of TIMEUNIT
 
 WEIGHT           =  NZDIGIT
             ; The weighting of the AVG-EXP algorithm, where the
@@ -461,8 +462,8 @@ WEIGHT           =  NZDIGIT
 
 SAMPLE           = (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
                    (NZDIGIT DIGIT DIGIT DIGIT) )
-            ; The sample period in milliseconds (1-9999) used in the
-            ; exponential moving average
+            ; The sample period in milliseconds, in the range 1 to 9999
+            ; used in the exponential moving average
 
 TIMEUNIT         =  "S" / "M"
             ; S = units of seconds, M = units of minutes
@@ -495,8 +496,8 @@ not defined in this document. The keys defined in this document (Channel,
 RSSI, TxBitRate, RxBitRate, FrameLoss, FrameRetry and Global-OC) are
 reserved, and keys defined by future specifications extend this set.
 
-A key-value attribute whose key matches a reserved key (compared as the ABNF
-literals are, that is, case-insensitively) MUST be parsed using the rule
+A key-value attribute whose key matches a reserved key (including 
+case-insensitive matches, MUST be parsed using the rule
 defined for that key. If its value does not match that rule, the key-value
 attribute is invalid. It MUST NOT be accepted under the extensibility
 alternative, and a receiver handles it as described in {{Processing}}.
