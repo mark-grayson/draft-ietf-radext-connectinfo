@@ -462,12 +462,33 @@ Encoding Recommendations
 ==================
 
 Example encodings using the ABNF definition are illustrated in {{ci-example3}}
-and {{ci-example4}}. These illustrate that the metrics can be signaled while
-keeping the attribute size below 253 bytes.
+and {{ci-example4}}.
 
-If a RADIUS session is associated with a station operating using Multi-Link
-Operation (MLO), the Connect-Info attribute MAY include multiple instances of
-the Global-OC key-value attribute, corresponding to each operational link.
+The Value field of a RADIUS attribute is limited to 253 octets. Because the
+ABNF in {{ci-abnf}} permits repeated and extension key-value attributes, not
+every string it accepts fits within that limit. Implementations generating
+the Connect-Info text therefore follow these rules:
+
+* The generated text MUST NOT exceed 253 octets.
+
+* Implementations MUST NOT truncate the text to meet this limit. If the
+  complete set of parameters does not fit, the implementation MUST instead omit
+  one or more complete optional key-value attributes, so that the resulting
+  text still conforms to the ABNF. Implementations SHOULD omit extension
+  key-value attributes and Global-OC entries for additional links before
+  omitting other metrics.
+
+* The text MUST be carried in a single Connect-Info attribute, and MUST NOT be
+  fragmented across multiple Connect-Info attributes. In an Access-Request,
+  which carries at most one Connect-Info attribute, this is the only instance.
+  In an Accounting-Request, which MAY carry multiple Connect-Info attributes
+  ({{RFC2869}}), the text defined in this document SHOULD be carried in the
+  first Connect-Info attribute in the packet, consistent with the
+  recommendation in {{RFC2869}}. A receiver MUST NOT concatenate the contents of
+  multiple Connect-Info attributes before parsing, and SHOULD process only the
+  first Connect-Info attribute using the syntax defined in this document.
+  The interpretation of any additional Connect-Info attributes is outside the
+  scope of this document.
 
 Access-Request {#access-request}
 --------------
