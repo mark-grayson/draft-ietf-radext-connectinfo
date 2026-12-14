@@ -259,10 +259,9 @@ ABNF syntax for Connect-Info {#abnf}
 
 The Augmented Backus-Naur form (ABNF) is a syntax for specifications
 defined in {{RFC5234}}. The ABNF syntax for the text of the Connect-Info
-attribute used with Wi-Fi networks is shown below. This syntax encompasses
-current vendor implementations, including parameter ordering, while supporting
-optional enhancements to support sharing of new parameters.
-
+attribute used with Wi-Fi networks is shown below. This syntax is compatible
+with current vendor implementations, including parameter ordering, while
+allowing optional enhancements for sharing new parameters.
 
 ~~~~~~~~~~
 
