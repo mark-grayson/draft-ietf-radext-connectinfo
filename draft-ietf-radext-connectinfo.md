@@ -69,7 +69,7 @@ contributor:
   city: Raleigh
   code: 27607
   country: US
-  email: msym@allbridge.com 
+  email: msym@allbridge.com
 
 -
   ins: B. Bullock
@@ -93,7 +93,7 @@ normative:
   RFC6973:
 
 informative:
-  I-D.ietf-radext-protocol-error
+  I-D.ietf-radext-protocol-error:
   RFC2869:
   RFC5234:
   RFC6158:
@@ -204,13 +204,13 @@ Support for the syntax defined in this document is optional. A RADIUS client
 that does not implement it continues to send Connect-Info text as permitted by
 {{RFC2869}} or as defined by its existing vendor behavior, and a RADIUS server
 that does not implement it continues to treat the Connect-Info attribute as
-an opaque string. 
+an opaque string.
 
 The requirements in this document apply only to an implementation that
 generates Connect-Info text using this syntax, or that interprets the
 Connect-Info attribute according to it. Interoperability between an
 implementing and a non-implementing peer is expected to degrade gracefully, as
-described in {{ci-processing}}.
+described in {{Processing}}.
 
 Requirements Language          {#Requirements}
 -----------
@@ -352,7 +352,7 @@ keyValueAttribute =/ "Global-OC:" *SP GOC ["(Link-ID:" LINKID ")"]
 ; This syntax enables the syntax to be extended in the future.
 ; This extensibility syntax is only for keys NOT defined in this
 ; document. Keys defined in this document are reserved and MUST be
-; parsed using their own rules above, never by this rule. 
+; parsed using their own rules above, never by this rule.
 ;---------------------------------------------------------------------
 
 keyValueAttribute =/ 1*NO-DELIM-COLON ":"  *SP 1*NO-DELIM-COLON
@@ -481,7 +481,7 @@ U5DIGIT          =  %x30-35 ; 0-5 (up to 5)
 The last alternative of keyValueAttribute is intended only for keys that are
 not defined in this document. The keys defined in this document (Channel,
 RSSI, TxBitRate, RxBitRate, FrameLoss, FrameRetry and Global-OC) are
-reserved, and keys defined by future specifications extend this set. 
+reserved, and keys defined by future specifications extend this set.
 
 A key-value attribute whose key matches a reserved key (compared as the ABNF
 literals are, that is, case-insensitively) MUST be parsed using the rule
@@ -491,7 +491,7 @@ alternative, and a receiver handles it as described in {{Processing}}.
 
 RADIUS clients MUST NOT generate such an attribute. For example, "RSSI:200",
 "Channel:250", "FrameLoss:101" and "Global-OC:256" are invalid, although each
-matches the extensibility alternative in isolation. 
+matches the extensibility alternative in isolation.
 
 Encoding Recommendations
 ==================
@@ -500,9 +500,9 @@ Example encodings using the ABNF definition are illustrated in {{ci-example3}}
 and {{ci-example4}}.
 
 The Value field of a RADIUS attribute is limited to 253 octets. Because the
-ABNF in {{ci-abnf}} permits repeated and extension key-value attributes, not
-every string it accepts fits within that limit. An implementation that 
-generates Connect-Info text using the syntax in this document follows these 
+ABNF in {{abnf}} permits repeated and extension key-value attributes, not
+every string it accepts fits within that limit. An implementation that
+generates Connect-Info text using the syntax in this document follows these
 rules:
 
 * The generated text MUST NOT exceed 253 octets.
@@ -595,7 +595,7 @@ Connect-Info = "CONNECT TxBitRate:150.0(MAX 30S)
 ~~~~~~~~~~
 {: #ci-example4 title="Example encodings of Connect-Info attribute in RADIUS Accounting-Request message"}
 
-Processing of Connect-Info by the RADIUS Server {#ci-processing}
+Processing of Connect-Info by the RADIUS Server {#Processing}
 ===============================================
 
 A RADIUS server that interprets the Connect-Info attribute according to this
@@ -637,10 +637,10 @@ this document.
 
 This document does not define a way for a RADIUS server to signal that an
 Access-Reject was caused by the connection conditions reported in Connect-Info,
-for example a transient period of poor signal quality. To the RADIUS client 
-such a rejection is indistinguishable from a rejection for other reasons. 
-The general problem of conveying the reason for, and the expected duration of, 
-a rejection is discussed in {{I-D.ietf-radext-protocol-error}} and is out 
+for example a transient period of poor signal quality. To the RADIUS client
+such a rejection is indistinguishable from a rejection for other reasons.
+The general problem of conveying the reason for, and the expected duration of,
+a rejection is discussed in {{I-D.ietf-radext-protocol-error}} and is out
 of scope for this document.
 
 Security Considerations {#Security}
@@ -711,7 +711,7 @@ ANBF as well as examples, fixed modulation rate range to 1-12 in ABNF,
 clarified description of guard interval values, updated RATE ABNF to allow >
 9999 Mbps, and updated WINDOW ABNF to allow > 999 seconds
 *  02 - Correcting wrong fix applied to WINDOW and not SAMPLE in draft-01.
-Updating Sri's contact details.
+*  03 - Addressing WGLC comments.
 
 
 # Acknowledgements {#Acknowledgements}
