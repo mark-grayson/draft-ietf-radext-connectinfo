@@ -350,6 +350,9 @@ keyValueAttribute =/ "Global-OC:" *SP GOC ["(Link-ID:" LINKID ")"]
 ; keyValueAttributes - extensibility syntax.
 ;
 ; This syntax enables the syntax to be extended in the future.
+; This extensibility syntax is only for keys NOT defined in this
+; document. Keys defined in this document are reserved and MUST be
+; parsed using their own rules above, never by this rule. 
 ;---------------------------------------------------------------------
 
 keyValueAttribute =/ 1*NO-DELIM-COLON ":"  *SP 1*NO-DELIM-COLON
@@ -469,6 +472,21 @@ U5DIGIT          =  %x30-35 ; 0-5 (up to 5)
 
 ~~~~~~~~~~
 {: #figabnf title="ABNF definition for encoding of Connect-Info text field"}
+
+The last alternative of keyValueAttribute is intended only for keys that are
+not defined in this document. The keys defined in this document (Channel,
+RSSI, TxBitRate, RxBitRate, FrameLoss, FrameRetry and Global-OC) are
+reserved, and keys defined by future specifications extend this set. 
+
+A key-value attribute whose key matches a reserved key (compared as the ABNF
+literals are, that is, case-insensitively) MUST be parsed using the rule
+defined for that key. If its value does not match that rule, the key-value
+attribute is invalid. It MUST NOT be accepted under the extensibility
+alternative, and a receiver handles it as described in {{Processing}}.
+
+RADIUS clients MUST NOT generate such an attribute. For example, "RSSI:200",
+"Channel:250", "FrameLoss:101" and "Global-OC:256" are invalid, although each
+matches the extensibility alternative in isolation. 
 
 Encoding Recommendations
 ==================
