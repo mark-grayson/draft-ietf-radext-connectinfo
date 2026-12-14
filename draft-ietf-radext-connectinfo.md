@@ -275,6 +275,12 @@ attribute used with Wi-Fi networks is shown below. This syntax is compatible
 with current vendor implementations, including parameter ordering, while
 allowing optional enhancements for sharing new parameters.
 
+Case handling. As specified in Section 2.3 of {{RFC5234}}, literal strings
+in the ABNF below are case-insensitive. Receivers MUST therefore match keys, 
+unit strings, amendment identifiers, aggregation algorithm names and time 
+units case-insensitively (e.g., rssi:, Rssi: and RSSI: are equivalent). 
+Senders SHOULD use the exact case shown in this document.
+
 ~~~~~~~~~~
 
 ;---------------------------------------------------------------------
@@ -301,7 +307,7 @@ legacyChannelNum  = "Channel:" *SP CHANNUM
 ; keyValueAttributes - attributes linked to a specific connection;
 ;---------------------------------------------------------------------
 
-keyValueAttribute =  "RSSI:" *SP SS ["(" AGGR ")"]
+keyValueAttribute =  "RSSI:" *SP RSSI-VALUE ["(" AGGR ")"]
             ; The value of Station RSSI in dBm and optionally the
             ; aggregation technique use for reporting a value derived
             ; from multiple measurements
@@ -351,7 +357,8 @@ keyValueAttribute =/ "Global-OC:" *SP GOC ["(Link-ID:" LINKID ")"]
 ;
 ; This syntax enables the syntax to be extended in the future.
 ; This extensibility syntax is only for keys NOT defined in this
-; document. Keys defined in this document are reserved and MUST be
+; document. Keys defined in this document (including "Channel")
+; are reserved, are matched case-insensitively, and MUST be
 ; parsed using their own rules above, never by this rule.
 ;---------------------------------------------------------------------
 
@@ -401,11 +408,13 @@ CHANNUM          =  NZDIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT) /
 ; Definitions for connection orientated attributes
 ;---------------------------------------------------------------------
 
-SS               =  ["-"] (NZDIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT))
-            ; An integer number representing the value of received signal
-            ; strength expressed in dBm, with no leading zeros, in the
-            ; range -199 to -1. To accommodate different legacy
-            ; vendor implementations, both 41 and -41 represent -41 dBm.
+RSSI-VALUE       =  ["-"] (NZDIGIT / (NZDIGIT DIGIT) /
+                    ("1" DIGIT DIGIT))
+            ; An integer number representing the value of received
+            ; signal strength expressed in dBm, in the range -199 to
+            ; -1, with no leading zeros.
+            ; To accommodate different legacy vendor implementations,
+            ; both 41 and -41 represent -41 dBm.
 
 RATE             =  (DIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
                     (NZDIGIT DIGIT DIGIT DIGIT) /
@@ -450,9 +459,9 @@ WEIGHT           =  NZDIGIT
             ; The weighting of the AVG-EXP algorithm, where the
             ; exponential weight is 2^WEIGHT
 
-SAMPLE           = (DIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
+SAMPLE           = (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
                    (NZDIGIT DIGIT DIGIT DIGIT) )
-            ; The sample period in milliseconds used in the
+            ; The sample period in milliseconds (1-9999) used in the
             ; exponential moving average
 
 TIMEUNIT         =  "S" / "M"
@@ -461,21 +470,23 @@ TIMEUNIT         =  "S" / "M"
 LINKID           = DIGIT / ("1" U5DIGIT)
             ; IEEE 802.11be Link ID: 0-15
 
-DELIMITER        =  SLASH / 1*SP
+DELIMITER        =  SLASH-DELIM / 1*SP
             ; existing vendor delimiters
 
 NO-DELIM-COLON   = %x21-2e / %x30-39 / %x3b-7e
             ; any characters excluding delimiters - space (0x20) and
             ; slash (0x2f) - as well as colon (0x3a)
 
-SP               =  %x20
-SLASH            =  *SP %x2F *SP
 
-DIGIT            =  %x30-39 ; 0-9
+SLASH-DELIM      =  *SP %x2F *SP
+
 NZDIGIT          =  %x31-39 ; 1-9
 U4DIGIT          =  %x30-34 ; 0-4 (up to 4)
 U5DIGIT          =  %x30-35 ; 0-5 (up to 5)
+            ; DIGIT and SP are core rules from RFC 5234, Appendix B.1.
 
+SP               =  %x20
+DIGIT            =  %x30-39 ; 0-9
 ~~~~~~~~~~
 {: #figabnf title="ABNF definition for encoding of Connect-Info text field"}
 
