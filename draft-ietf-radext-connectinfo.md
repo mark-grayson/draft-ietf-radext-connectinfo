@@ -93,6 +93,7 @@ normative:
   RFC6973:
 
 informative:
+  I-D.ietf-radext-protocol-error
   RFC2869:
   RFC5234:
   RFC6158:
@@ -610,6 +611,14 @@ SHOULD NOT make the presence of a particular metric a condition of access.
 How the server's policy treats a metric that is absent, or that was ignored
 under the rules above, is a matter of local policy and is outside the scope of
 this document.
+
+This document does not define a way for a RADIUS server to signal that an
+Access-Reject was caused by the connection conditions reported in Connect-Info,
+for example a transient period of poor signal quality. To the RADIUS client 
+such a rejection is indistinguishable from a rejection for other reasons. 
+The general problem of conveying the reason for, and the expected duration of, 
+a rejection is discussed in {{I-D.ietf-radext-protocol-error}} and is out 
+of scope for this document.
 
 Security Considerations {#Security}
 ==================
