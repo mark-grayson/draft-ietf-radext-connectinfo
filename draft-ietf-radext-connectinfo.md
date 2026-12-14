@@ -189,14 +189,15 @@ including those in the RADIUS Accounting-Request messages received from the same
 NAS, still other systems may decide to algorithmically combine the parameters
 into a new metric used when making authorization decisions.
 
-The examples in {{ci-example1}} and {{ci-example2}} together with the recommendation
-in {{RFC2869}} are representations of complex data types, as described in
-{{Section 3.2.3 of RFC6158}}. Whereas {{Section 3.2.4 of RFC6158}} discourages
-the use of complex data types where viable alternatives are available, it is
-argued that the present document does not introduce a new complex data type,
-rather defines and extends the syntax widely used in existing implementations of
-the Connect-Info attribute that currently encode information using a complex
-data type.
+The Connect-Info attribute was defined in {{RFC2869}}, well before
+{{RFC6158}} was published. The examples in {{ci-example1}} and
+{{ci-example2}}, together with the recommendation in {{RFC2869}}, show
+that existing implementations already encode information in it as a
+complex data type, as described in {{Section 3.2.3 of RFC6158}}.
+{{Section 3.2.4 of RFC6158}} discourages the use of complex data types
+where viable alternatives are available, but this document does not
+introduce a new complex data type. It defines and extends the syntax
+already used in those implementations.
 
 
 Requirements Language          {#Requirements}
