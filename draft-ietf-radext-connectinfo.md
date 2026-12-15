@@ -276,8 +276,8 @@ attribute used with Wi-Fi networks is shown below. This syntax is compatible
 with current vendor implementations, including parameter ordering, while
 allowing optional enhancements for sharing new parameters.
 
-Case handling. As specified in Section 2.3 of {{RFC5234}}, literal strings
-in the ABNF below are case-insensitive. Receivers MUST therefore match keys, 
+As specified in Section 2.3 of {{RFC5234}}, literal strings
+in the ABNF defined in {{figabnf}} are case-insensitive. Receivers MUST therefore match keys, 
 unit strings, amendment identifiers, aggregation algorithm names and time 
 units case-insensitively (e.g., rssi:, Rssi: and RSSI: are equivalent). 
 Senders SHOULD use the exact case shown in this document.
