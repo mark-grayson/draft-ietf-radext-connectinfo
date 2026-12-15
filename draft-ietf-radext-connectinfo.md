@@ -349,12 +349,15 @@ keyValueAttribute =/ "FrameRetry:" *SP PCT ["(" AGGR ")"]
             ; frame retry rate corresponds to the aggregate across
             ; all links.
 
-keyValueAttribute =/ "Global-OC:" *SP GOC ["(Link-ID:" LINKID ")"]  
+keyValueAttribute =/ "Global-OC:" *SP GOC ["(Channel:" *SP CHANNUM ")"]
             ; Wi-Fi Global Operating Class as defined in IEEE 802.11
             ; Annex E.
-            ; When operating with multiple links, an optional Link-ID
-            ; can be signalled, where LINKID identifies the
-            ; corresponding link using the IEEE 802.11 Link ID.
+            ; When operating with multiple links, the optional
+            ; Channel parameter is the primary 20 MHz channel number
+            ; of the link (not the channel-set value in Annex E,
+            ; which for wide classes is a center frequency index).
+            ; The operating class and channel together identify the
+            ; link.
 
 ;---------------------------------------------------------------------
 ; keyValueAttributes - extensibility syntax.
@@ -525,9 +528,7 @@ rules:
 * Implementations MUST NOT truncate the text to meet this limit. If the
   complete set of parameters does not fit, the implementation MUST instead omit
   one or more complete optional key-value attributes, so that the resulting
-  text still conforms to the ABNF. Implementations SHOULD omit extension
-  key-value attributes and Global-OC entries for additional links before
-  omitting other metrics.
+  text still conforms to the ABNF. 
 
 * The text MUST be carried in a single Connect-Info attribute, and MUST NOT be
   fragmented across multiple Connect-Info attributes. In an Access-Request,
@@ -540,6 +541,35 @@ rules:
   first Connect-Info attribute using the syntax defined in this document.
   The interpretation of any additional Connect-Info attributes is outside the
   scope of this document.
+
+Multi-link operation
+--------------------
+
+A connection that uses IEEE 802.11be multi-link operation (MLO) can span
+several links, each with its own band, operating class and primary channel.
+When a sender reports a multi-link connection:
+
+* The legacy Channel value, if included, is the primary 20 MHz channel number
+  of the link on which the association was established (the association link).
+
+* One Global-OC key-value attribute SHOULD be included for each link in use,
+  and each SHOULD include the Channel parameter, which is the primary 20 MHz
+  channel number of that link. The operating class and Channel together
+  identify the link. The Global-OC attribute for the association link SHOULD
+  be first.
+
+* The RSSI value is reported as defined for RSSI in the ABNF. It
+  describes the link with the highest RSSI, which need not be the association
+  link. A receiver MUST NOT assume that the RSSI value and the legacy Channel
+  describe the same link.
+
+* The TxBitRate and RxBitRate values remain aggregates across all links.
+
+For a connection that uses a single link, Global-OC needs no Channel
+parameter.
+
+If the text would exceed 253 octets, Global-OC attributes for links other than
+the association link are omitted first, starting from the last.  
 
 Access-Request {#access-request}
 --------------
@@ -561,8 +591,8 @@ Connect-Info = "CONNECT RSSI:56 TxBitRate:150.0 RxBitRate:150.0
                 Global-OC:116"
 
 Connect-Info = "CONNECT 400.00 Mbps 802.11be RSSI:56 TxBitRate:150.0
-                RxBitRate:150.0 Global-OC:133(Link-ID:0)"
-
+                RxBitRate:150.0 Global-OC:115(Channel:36)
+                Global-OC:131(Channel:37)"
 ~~~~~~~~~~
 {: #ci-example3 title="Example encodings of Connect-Info attribute in RADIUS Access-Request message"}
 
@@ -606,7 +636,7 @@ Connect-Info = "CONNECT 400.00 Mbps 802.11ac RSSI:56(AVG-LIN 600S)
 Connect-Info = "CONNECT TxBitRate:150.0(MAX 30S)
                 RxBitRate:120.5(MAX 30S) RSSI:-65(AVG-EXP 6-100)
                 FrameLoss:2(ACC 30S) FrameRetry:4(ACC 30S)
-                Global-OC:133(Link-ID:0)"
+                Global-OC:115(Channel:36) Global-OC:131(Channel:37)"
 
 ~~~~~~~~~~
 {: #ci-example4 title="Example encodings of Connect-Info attribute in RADIUS Accounting-Request message"}
