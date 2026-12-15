@@ -575,7 +575,7 @@ For a connection that uses a single link, Global-OC needs no Channel
 parameter.
 
 If the text would exceed 253 octets, Global-OC attributes for links other than
-the association link are omitted first, starting from the last.  
+the association link SHOULD be omitted first, starting from the last.  
 
 Access-Request {#access-request}
 --------------
