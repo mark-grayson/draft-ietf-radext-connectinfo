@@ -439,7 +439,8 @@ PCT              =  DIGIT / (NZDIGIT DIGIT) / "100"
 
 AGGR             =  WINDOW-AGGR / EXP-AGGR
             ; How multiple measurements are combined into a single
-            ; reported value
+            ; reported value. When AGGR is absent, the reported value
+            ; corresponds to a single measurement value.
 
 WINDOW-AGGR      =  WINDOW-ALGO SP WINDOW
             ; How multiple time windowed measurements are combined
@@ -497,6 +498,13 @@ U5DIGIT          =  %x30-35 ; 0-5 (up to 5)
 ~~~~~~~~~~
 {: #figabnf title="ABNF definition for encoding of Connect-Info text field"}
 
+The aggregation parameter (AGGR) is optional for the RSSI, TxBitRate,
+RxBitRate, FrameLoss and FrameRetry key-value attributes. When it is absent,
+the reported value is a single measurement, typically the most recent value
+available to the sender, and no aggregation over multiple measurements is
+indicated. The measurement interval or averaging method for such a value 
+is not specified. 
+
 The last alternative of keyValueAttribute is intended only for keys that are
 not defined in this document. The keys defined in this document (Channel,
 RSSI, TxBitRate, RxBitRate, FrameLoss, FrameRetry and Global-OC) are
@@ -529,7 +537,7 @@ rules:
 * Implementations MUST NOT truncate the text to meet this limit. If the
   complete set of parameters does not fit, the implementation MUST instead omit
   one or more complete optional key-value attributes, so that the resulting
-  text still conforms to the ABNF. 
+  text still conforms to the ABNF.
 
 * The text MUST be carried in a single Connect-Info attribute, and MUST NOT be
   fragmented across multiple Connect-Info attributes. In an Access-Request,
