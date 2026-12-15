@@ -420,7 +420,7 @@ RATE             =  (DIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
                     (NZDIGIT DIGIT DIGIT DIGIT) /
                     (NZDIGIT DIGIT DIGIT DIGIT  DIGIT)) ["." DIGIT]
             ; A transmit or receive rate in Mbps, in the range 0.0 to
-            ; 99999.99 Mbps 
+            ; 99999.9 Mbps 
 
 GOC              =  NZDIGIT / (NZDIGIT DIGIT) / ("1" DIGIT DIGIT) /
                     ("2" U4DIGIT DIGIT) / ("25" U5DIGIT )
