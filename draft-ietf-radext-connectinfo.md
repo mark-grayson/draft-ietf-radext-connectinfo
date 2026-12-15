@@ -90,13 +90,13 @@ contributor:
 normative:
   RFC2119:
   RFC8174:
-  RFC6973:
 
 informative:
   I-D.ietf-radext-protocol-error:
   RFC2869:
   RFC5234:
   RFC6158:
+  RFC6973:
   IEEE80211:
     title: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications
     target: https://standards.ieee.org/ieee/802.11/10548/
@@ -472,8 +472,8 @@ SAMPLE           = (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
 TIMEUNIT         =  "S" / "M"
             ; S = units of seconds, M = units of minutes
 
-LINKID           = DIGIT / ("1" U5DIGIT)
-            ; IEEE 802.11be Link identifier: 0-15 (where 15 is reserved)
+LINKID           = DIGIT / ("1" U4DIGIT)
+            ; IEEE 802.11be Link identifier: 0-14 
 
 DELIMITER        =  SLASH-DELIM / 1*SP
             ; existing vendor delimiters
@@ -499,7 +499,7 @@ RSSI, TxBitRate, RxBitRate, FrameLoss, FrameRetry and Global-OC) are
 reserved, and keys defined by future specifications extend this set.
 
 A key-value attribute whose key matches a reserved key (including 
-case-insensitive matches, MUST be parsed using the rule
+case-insensitive matches) MUST be parsed using the rule
 defined for that key. If its value does not match that rule, the key-value
 attribute is invalid. It MUST NOT be accepted under the extensibility
 alternative, and a receiver handles it as described in {{Processing}}.
@@ -560,7 +560,7 @@ Connect-Info = "CONNECT 400.00 Mbps 802.11ac Channel:44 RSSI:50"
 Connect-Info = "CONNECT RSSI:56 TxBitRate:150.0 RxBitRate:150.0
                 Global-OC:116"
 
-Connect-Info = "CONNECT 400.00 Mbps 802.11ax RSSI:56 TxBitRate:150.0
+Connect-Info = "CONNECT 400.00 Mbps 802.11be RSSI:56 TxBitRate:150.0
                 RxBitRate:150.0 Global-OC:133(Link-ID:0)"
 
 ~~~~~~~~~~
@@ -687,7 +687,7 @@ or movement of an end user relative to the access point. When correlated with
 other data, such as known access point locations, RSSI values may enable
 inference of a user's presence or proximity within a specific area. This
 constitutes a privacy risk in the sense of identifiability and correlation
-discussed in {{RFC6973}}', even though no directly identifying information
+discussed in {{RFC6973}}, even though no directly identifying information
 (e.g., MAC address, username) is itself carried in the attribute.
 
 The primary mitigations available to limit this risk are:
