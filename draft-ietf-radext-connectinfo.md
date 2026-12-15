@@ -477,9 +477,6 @@ SAMPLE           = (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
 TIMEUNIT         =  "S" / "M"
             ; S = units of seconds, M = units of minutes
 
-LINKID           = DIGIT / ("1" U4DIGIT)
-            ; IEEE 802.11be Link identifier: 0-14 
-
 DELIMITER        =  SLASH-DELIM / 1*SP
             ; existing vendor delimiters
 
