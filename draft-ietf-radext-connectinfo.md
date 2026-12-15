@@ -471,7 +471,7 @@ TIMEUNIT         =  "S" / "M"
             ; S = units of seconds, M = units of minutes
 
 LINKID           = DIGIT / ("1" U5DIGIT)
-            ; IEEE 802.11be Link ID: 0-15
+            ; IEEE 802.11be Link identifier: 0-15 (where 15 is reserved)
 
 DELIMITER        =  SLASH-DELIM / 1*SP
             ; existing vendor delimiters
