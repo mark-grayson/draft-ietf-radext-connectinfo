@@ -256,7 +256,8 @@ The dynamic performance metrics linked to a specific IEEE 802.11 connection are:
 In addition to these performance metrics, the Connect-Info attribute can signal
 the operational context of an IEEE 802.11 connection, including:
 
-* the Wi-Fi global operating class associated with the connection, as defined in {{IEEE80211}}.
+* the Wi-Fi global operating class associated with the connection, as defined in {{IEEE80211}},
+together with the primary 20 MHz channel number of the connection.
 
 While not uniquely associated with a single IEEE 802.11 connection, {{intro}} describes
 legacy implementations which include generic parameters concerning the configuration
@@ -264,7 +265,7 @@ of the Wi-Fi network signaled in the Connect-Info attribute. These legacy parame
 
 * the maximum Wi-Fi transmit rate,
 * the Wi-Fi amendment {{IEEE80211}}, and
-* the Wi-Fi channel number.
+* the Wi-Fi (primary 20 MHz) channel number.
 
 ABNF syntax for Connect-Info {#abnf}
 ===============
