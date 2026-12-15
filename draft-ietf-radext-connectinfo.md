@@ -569,7 +569,8 @@ When a sender reports a multi-link connection:
   link. A receiver MUST NOT assume that the RSSI value and the legacy Channel
   describe the same link.
 
-* The TxBitRate and RxBitRate values remain aggregates across all links.
+* The TxBitRate, RxBitRate, FrameLoss and FrameRetry values remain aggregates
+  across all links.
 
 For a connection that uses a single link, Global-OC needs no Channel
 parameter.
