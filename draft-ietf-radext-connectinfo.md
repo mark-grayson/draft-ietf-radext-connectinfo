@@ -301,7 +301,8 @@ legacyAttributes  =  1*SP MAXSPEED " Mbps" DELIMITER WIFIAMENDMENT
             ; together with Wi-Fi 802.11 amendment information
 
 legacyChannelNum  = "Channel:" *SP CHANNUM
-            ; An optional 802.11 channel number
+            ; An optional 802.11 channel number representing the
+            ; primary 20 MHz channel of the BSS.
 
 ;---------------------------------------------------------------------
 ; keyValueAttributes - attributes linked to a specific connection;
@@ -350,9 +351,10 @@ keyValueAttribute =/ "FrameRetry:" *SP PCT ["(" AGGR ")"]
 
 keyValueAttribute =/ "Global-OC:" *SP GOC ["(Link-ID:" LINKID ")"]  
             ; Wi-Fi Global Operating Class as defined in IEEE 802.11
-            ; Annex E and an optional Link-ID used for multiple links
-            ; where LINKID identifies the corresponding link using
-            ; the IEEE 802.11 Link ID.
+            ; Annex E.
+            ; When operating with multiple links, an optional Link-ID
+            ; can be signalled, where LINKID identifies the
+            ; corresponding link using the IEEE 802.11 Link ID.
 
 ;---------------------------------------------------------------------
 ; keyValueAttributes - extensibility syntax.
