@@ -584,7 +584,8 @@ algorithm SHOULD be set to "MAX".
 
 * the received signal strength indicator (RSSI) SHOULD represent the average
 RSSI value, where the average value calculated MAY be either a linear average or
-an exponential weighted average, i.e. the algorithm SHOULD be set to "AVG".
+an exponential weighted average, i.e. the algorithm SHOULD be set to "AVG-LIN"
+or "AVG-EXP".
 
 * frame loss rate and frame retry rate SHOULD represent the accumulated ratio,
 i.e. the algorithm SHOULD be set to "ACC".
