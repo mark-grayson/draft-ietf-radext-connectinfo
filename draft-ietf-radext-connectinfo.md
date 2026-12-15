@@ -486,8 +486,6 @@ U4DIGIT          =  %x30-34 ; 0-4 (up to 4)
 U5DIGIT          =  %x30-35 ; 0-5 (up to 5)
             ; DIGIT and SP are core rules from RFC 5234, Appendix B.1.
 
-SP               =  %x20
-DIGIT            =  %x30-39 ; 0-9
 ~~~~~~~~~~
 {: #figabnf title="ABNF definition for encoding of Connect-Info text field"}
 
