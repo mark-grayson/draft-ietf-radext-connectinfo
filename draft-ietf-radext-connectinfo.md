@@ -311,6 +311,8 @@ keyValueAttribute =  "RSSI:" *SP RSSI-VALUE ["(" AGGR ")"]
             ; The value of Station RSSI in dBm and optionally the
             ; aggregation technique use for reporting a value derived
             ; from multiple measurements
+            ; When operating with multiple links, the reported RSSI
+            ; corresponds to the link with the highest RSSI.
 
 keyValueAttribute =/ "TxBitRate:" *SP RATE ["(" AGGR ")"]
             ; The AP to device transmission rate in Mbps and
