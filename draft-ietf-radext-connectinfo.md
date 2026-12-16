@@ -375,7 +375,8 @@ keyValueAttribute =/ "Global-OC:" *SP GOC ["(Channel:" *SP CHANNUM ")"]
 ; parsed using their own rules above, never by this rule.
 ;---------------------------------------------------------------------
 
-keyValueAttribute =/ 1*NO-DELIM-COLON ":"  *SP 1*NO-DELIM-COLON
+keyValueAttribute =/ 1*NO-DELIM-SPECIAL ":"  *SP 1*NO-DELIM-SPECIAL
+                     ["(" AGGR ")"]
             ; Syntax permitting extensibility
 
 ;---------------------------------------------------------------------
@@ -485,9 +486,10 @@ TIMEUNIT         =  "S" / "M"
 DELIMITER        =  SLASH-DELIM / 1*SP
             ; existing vendor delimiters
 
-NO-DELIM-COLON   = %x21-2e / %x30-39 / %x3b-7e
+NO-DELIM-SPECIAL = %x21-27 / %0x2a-2e / %x30-39 / %x3b-7e
             ; any characters excluding delimiters - space (0x20) and
-            ; slash (0x2f) - as well as colon (0x3a)
+            ; slash (0x2f) - as well as colon (0x3a), left parenthesis
+            ; (0x28) and right parenthesis (0x29)
 
 
 SLASH-DELIM      =  *SP %x2F *SP
