@@ -311,14 +311,14 @@ legacyChannelNum  = "Channel:" *SP CHANNUM
 
 keyValueAttribute =  "RSSI:" *SP RSSI-VALUE ["(" AGGR ")"]
             ; The value of Station RSSI in dBm and optionally the
-            ; aggregation technique use for reporting a value derived
+            ; aggregation technique used for reporting a value derived
             ; from multiple measurements
             ; When operating with multiple links, the reported RSSI
             ; corresponds to the link with the highest RSSI.
 
 keyValueAttribute =/ "TxBitRate:" *SP RATE ["(" AGGR ")"]
             ; The AP to device transmission rate in Mbps and
-            ; optionally the aggregation technique use for
+            ; optionally the aggregation technique used for
             ; reporting a value derived from multiple measurements.
             ; When operating with multiple links, the reported
             ; transmission rate corresponds to the aggregate across
@@ -326,7 +326,7 @@ keyValueAttribute =/ "TxBitRate:" *SP RATE ["(" AGGR ")"]
 
 keyValueAttribute =/ "RxBitRate:" *SP RATE ["(" AGGR ")"]
             ; The device to AP transmission rate in Mbps and
-            ; optionally the aggregation technique use for
+            ; optionally the aggregation technique used for
             ; reporting a value derived from multiple measurements.
             ; When operating with multiple links, the reported
             ; reception rate corresponds to the aggregate across
@@ -338,7 +338,7 @@ keyValueAttribute =/ "FrameLoss:" *SP PCT ["(" AGGR ")"]
             ; up on without an acknowledgement (retry limit or
             ; lifetime), divided by all frames sent, encoded as an
             ; integer percentage and optionally the aggregation
-            ; technique use for reporting a value derived from
+            ; technique used for reporting a value derived from
             ; multiple measurements.
             ; When operating with multiple links, the reported
             ; frame loss rate corresponds to the aggregate across
@@ -349,8 +349,20 @@ keyValueAttribute =/ "FrameRetry:" *SP PCT ["(" AGGR ")"]
             ; calculated as the number of frames delivered after
             ; one or more retransmissions, divided by all frames sent,
             ; encoded as an integer percentage and optionally the
-            ; aggregation technique use for reporting a value derived
+            ; aggregation technique used for reporting a value derived
             ; from multiple measurements.
+            ; When operating with multiple links, the reported
+            ; frame retry rate corresponds to the aggregate across
+            ; all links.
+
+keyValueAttribute =/ "RxFrameRetry:" *SP PCT ["(" AGGR ")"]
+            ; The device to AP 802.11 frame retry rate experienced,
+            ; calculated as the number of frames received from the
+            ; device with the Retry bit set, divided by all frames
+            ; received from the device, encoded as an integer
+            ; percentage and optionally the aggregation technique
+            ; used for reporting a value derived from multiple
+            ; measurements.
             ; When operating with multiple links, the reported
             ; frame retry rate corresponds to the aggregate across
             ; all links.
@@ -466,8 +478,8 @@ WINDOW-ALGO      =  "MIN" / "MAX" / "AVG-LIN" / "ACC"
              ; ( num[N] - num[1]) / ( denom[N] - denom[1] )
              ; and where ACC only applies to loss and retry rates
 
-WINDOW           =  (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) )
-                    TIMEUNIT
+WINDOW           =  ( NZDIGIT / ( NZDIGIT DIGIT ) / 
+                    ( NZDIGIT DIGIT DIGIT ) ) TIMEUNIT
             ; A time window over which the algorithm operates, in the
             ; range 1 to 999, measured in units of TIMEUNIT
 
@@ -475,7 +487,7 @@ WEIGHT           =  NZDIGIT
             ; The weighting of the AVG-EXP algorithm, where the
             ; exponential weight is 2^WEIGHT
 
-SAMPLE           = (NZDIGIT / (NZDIGIT DIGIT) / (NZDIGIT DIGIT DIGIT) /
+SAMPLE           = (NZDIGIT / (NZDIGIT DIGIT)/(NZDIGIT DIGIT DIGIT) /
                    (NZDIGIT DIGIT DIGIT DIGIT) )
             ; The sample period in milliseconds, in the range 1 to 9999
             ; used in the exponential moving average
@@ -503,16 +515,16 @@ U5DIGIT          =  %x30-35 ; 0-5 (up to 5)
 {: #figabnf title="ABNF definition for encoding of Connect-Info text field"}
 
 The aggregation parameter (AGGR) is optional for the RSSI, TxBitRate,
-RxBitRate, FrameLoss and FrameRetry key-value attributes. When it is absent,
-the reported value is a single measurement, typically the most recent value
-available to the sender, and no aggregation over multiple measurements is
-indicated. The measurement interval or averaging method for such a value 
-is not specified. 
+RxBitRate, FrameLoss, FrameRetry and RxFrameRetry key-value attributes. 
+When it is absent, the reported value is a single measurement, typically 
+the most recent value available to the sender, and no aggregation over 
+multiple measurements is indicated. The measurement interval or averaging 
+method for such a value is not specified. 
 
 The last alternative of keyValueAttribute is intended only for keys that are
 not defined in this document. The keys defined in this document (Channel,
-RSSI, TxBitRate, RxBitRate, FrameLoss, FrameRetry and Global-OC) are
-reserved, and keys defined by future specifications extend this set.
+RSSI, TxBitRate, RxBitRate, FrameLoss, FrameRetry, RxFrameRetry and Global-OC) 
+are reserved, and keys defined by future specifications extend this set.
 
 A key-value attribute whose key matches a reserved key (including 
 case-insensitive matches) MUST be parsed using the rule
@@ -576,8 +588,8 @@ When a sender reports a multi-link connection:
   link. A receiver MUST NOT assume that the RSSI value and the legacy Channel
   describe the same link.
 
-* The TxBitRate, RxBitRate, FrameLoss and FrameRetry values remain aggregates
-  across all links.
+* The TxBitRate, RxBitRate, FrameLoss, FrameRetry and RxFrameRetry values
+  remain aggregates across all links.
 
 For a connection that uses a single link, Global-OC needs no Channel
 parameter.
@@ -631,7 +643,7 @@ RSSI value, where the average value calculated MAY be either a linear average or
 an exponential weighted average, i.e. the algorithm SHOULD be set to "AVG-LIN"
 or "AVG-EXP".
 
-* frame loss rate and frame retry rate SHOULD represent the accumulated ratio,
+* frame loss rate and frame retry rate(s) SHOULD represent the accumulated ratio,
 i.e. the algorithm SHOULD be set to "ACC".
 
 ~~~~~~~~~~
@@ -641,7 +653,8 @@ Connect-Info = "CONNECT RSSI:56(AVG-LIN 10M) TxBitRate:150.0(MAX 10M)
 
 Connect-Info = "CONNECT 400.00 Mbps 802.11ac RSSI:56(AVG-LIN 600S)
                 TxBitRate:150.0(MAX 600S) RxBitRate:150.0(MAX 600S)
-                FrameLoss:3(ACC 60S) FrameRetry:6(ACC 60S)"
+                FrameLoss:3(ACC 60S) FrameRetry:6(ACC 60S)
+                RxFrameRetry:16(ACC 60S)"
 
 Connect-Info = "CONNECT TxBitRate:150.0(MAX 30S)
                 RxBitRate:120.5(MAX 30S) RSSI:-65(AVG-EXP 6-100)
