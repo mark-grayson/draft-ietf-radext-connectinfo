@@ -589,12 +589,11 @@ Access-Request {#access-request}
 --------------
 
 The inclusion of the above defined parameters in a Connect-Info attribute
-signaled in a RADIUS Access-Request message is restricted by the number of
-IEEE 802.11 frames over which the calculation are based. In such cases, the
-transmit bit rates, receive bit rates and RSSI level MAY correspond to the
-instantaneous value of the specific parameter. When signaling an instantaneous
-value, the "AGGR" definition SHOULD NOT be included in the reported Connect-Info
-attribute.
+signaled in a RADIUS Access-Request message can be restricted by the number of
+IEEE 802.11 frames over which the calculation are based, e.g., when included in
+the Access-Request that is triggered by an initial authentication, versus one triggered 
+by a re-authentication. The NAS SHOULD NOT include a TxBitRate or RxBitRate where
+the measured value is only derived from management and/or EAPOL frames. 
 
 ~~~~~~~~~~
 Connect-Info = "CONNECT 54.00 Mbps / 802.11n / Channel: 1 / RSSI: 53"
@@ -616,15 +615,12 @@ Accounting-Request
 
 The inclusion of the  Connect-Info attribute signaled in a  RADIUS
 Accounting-Request with Acct-Status-Type set to Start, may be restricted by the
-number of IEEE 802.11 frames over which the calculation are based. In such
-cases, the transmit bit rates, receive bit rates and RSSI level MAY
-correspond to the instantaneous value of the specific parameter in which case
-the reporting with the "AGGR" definition SHOULD follow the rules introduced in
-{{access-request}}.
-
-In other cases, i.e., where the Connect-Info attribute is signaled in RADIUS
-Accounting-Request messages with Acct-Status-Type set to Interim-Update or Stop,
-the NAS SHOULD use multiple measurements when calculating the reported value:
+number of IEEE 802.11 frames over which the calculation are based. The NAS SHOULD 
+NOT include a TxBitRate or RxBitRate where the measured value is only derived from 
+management and/or EAPOL frames.  In other cases, i.e., where the Connect-Info 
+attribute is signaled in RADIUS Accounting-Request messages with Acct-Status-Type 
+set to Interim-Update or Stop, the NAS SHOULD combine multiple measurements into a 
+single reported value:
 
 * the reported transmit and receive bit rates SHOULD represent the maximum
 values experienced since the last time the connect-info was signaled, i.e. the
