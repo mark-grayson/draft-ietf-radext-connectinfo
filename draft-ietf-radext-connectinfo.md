@@ -787,5 +787,5 @@ clarified description of guard interval values, updated RATE ABNF to allow >
 {: numbered="false"}
 
 The authors would like to thank all the members of the WBA's Access Network
-Metrics project team, as well as Iegor Sergieienkov, who have helped review and
-refine the Connect-Info syntax.
+Metrics project team, as well as Iegor Sergieienkov and Seb Adamski, who have 
+helped review and refine the Connect-Info syntax.
