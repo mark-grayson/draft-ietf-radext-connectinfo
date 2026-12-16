@@ -334,15 +334,20 @@ keyValueAttribute =/ "RxBitRate:" *SP RATE ["(" AGGR ")"]
 
 keyValueAttribute =/ "FrameLoss:" *SP PCT ["(" AGGR ")"]
             ; The AP to device 802.11 frame loss rate experienced,
-            ; encoded as an integer percentage and optionally the
-            ; aggregation technique use for reporting a value derived
-            ; from multiple measurements.
+            ; calculated as the number of frames that the AP gave
+            ; up on without an acknowledgement (retry limit or
+            ; lifetime), divided by all frames sent, encoded as an
+            ; integer percentage and optionally the aggregation
+            ; technique use for reporting a value derived from
+            ; multiple measurements.
             ; When operating with multiple links, the reported
             ; frame loss rate corresponds to the aggregate across
             ; all links.
 
 keyValueAttribute =/ "FrameRetry:" *SP PCT ["(" AGGR ")"]
             ; The AP to device 802.11 frame retry rate experienced,
+            ; calculated as the number of frames delivered after
+            ; one or more retransmissions, divided by all frames sent,
             ; encoded as an integer percentage and optionally the
             ; aggregation technique use for reporting a value derived
             ; from multiple measurements.
