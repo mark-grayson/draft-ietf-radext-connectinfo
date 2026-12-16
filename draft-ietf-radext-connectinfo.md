@@ -498,7 +498,7 @@ TIMEUNIT         =  "S" / "M"
 DELIMITER        =  SLASH-DELIM / 1*SP
             ; existing vendor delimiters
 
-NO-DELIM-SPECIAL = %x21-27 / %0x2a-2e / %x30-39 / %x3b-7e
+NO-DELIM-SPECIAL = %x21-27 / %x2a-2e / %x30-39 / %x3b-7e
             ; any characters excluding delimiters - space (0x20) and
             ; slash (0x2f) - as well as colon (0x3a), left parenthesis
             ; (0x28) and right parenthesis (0x29)
